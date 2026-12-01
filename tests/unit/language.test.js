@@ -34,3 +34,10 @@ test('binary64 slices keep their signature in the editor and checker', () => {
   assert.equal(indexDocument(src).functions[0].detail, 'fn first(buf: []f64) -> f64');
   assert.match(diagnose(src + ' fn f(a: []i32)->f64 { return first(a); }').message, /expected slice element/);
 });
+
+test('writable slice types appear in signatures and allow indexed assignment', () => {
+  const src = 'fn fill(out: []var f64) -> i32 { out[0] = 2.0; return 0; }';
+  assert.equal(diagnose(src), null);
+  assert.equal(indexDocument(src).functions[0].detail, 'fn fill(out: []var f64) -> i32');
+  assert.match(diagnose(src.replace('[]var', '[]')).message, /immutable/);
+});
