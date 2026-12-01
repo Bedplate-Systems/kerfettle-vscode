@@ -38,7 +38,9 @@ function register(context) {
     active.delete(doc.uri.toString());
     if (doc.isClosed || doc.version !== version || !result) return;
     const start = doc.positionAt(result.offset);
-    const range = doc.getWordRangeAtPosition(start) ?? new v.Range(start, doc.positionAt(result.offset + 1));
+    const range = result.end !== undefined
+      ? new v.Range(start, doc.positionAt(result.end))
+      : doc.getWordRangeAtPosition(start) ?? new v.Range(start, doc.positionAt(result.offset + 1));
     const error = new v.Diagnostic(range, result.message, v.DiagnosticSeverity.Error);
     error.source = 'Kerfettle';
     collection.set(doc.uri, [error]);

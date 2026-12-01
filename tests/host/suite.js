@@ -8,6 +8,11 @@ exports.run = async () => {
   assert.equal(doc.languageId, 'kerfettle');
   const extension = v.extensions.getExtension('bedplate-systems.kerfettle-vscode');
   assert.ok(extension, 'installed VSIX missing');
+  const language = extension.packageJSON.contributes.languages.find(entry => entry.id === 'kerfettle');
+  for (const asset of [language.icon.dark, language.icon.light]) {
+    const contents = await v.workspace.fs.readFile(v.Uri.joinPath(extension.extensionUri, asset));
+    assert.match(Buffer.from(contents).toString(), /<svg/);
+  }
   await extension.activate();
   const pos = new v.Position(1, 13);
   const defs = await v.commands.executeCommand('vscode.executeDefinitionProvider', file, pos);
@@ -33,6 +38,18 @@ exports.run = async () => {
     assert.fail('Timed out waiting for compiler diagnostics');
   }
   await waitFor(ds => ds.some(d => d.source === 'Kerfettle' && /expected Int/.test(d.message)));
+  const prefix = '// проверка 😀\r\n';
+  for (const [source, marker, error] of [
+    ['fn choose(flag: bool)->i32 { if flag { return 1; } return 0; }\r\nfn main()->i32 { return choose(1); }', '1', /expected Bool/],
+    ['fn main()->i32 { if true { let x = 1; } else { return x; } return 0; }', 'x', /unknown variable x/]
+  ]) {
+    await change(prefix + source);
+    await waitFor(ds => ds.some(d => error.test(d.message) && doc.getText(d.range) === marker &&
+      doc.offsetAt(d.range.start) === doc.getText().lastIndexOf(marker)));
+  }
+  await change('fn main()->i32 { if !false {return 1;} return 0; }');
+  await delay(500);
+  await waitFor(ds => ds.length === 0);
   await change(original);
   await waitFor(ds => ds.length === 0);
 };

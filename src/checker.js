@@ -10,8 +10,11 @@ function diagnose(text) {
   const size = api.check();
   if (!size) return null;
   const message = Buffer.from(api.memory.buffer, api.message(), size).toString();
-  const match = /^byte (\d+): (.*)$/s.exec(message);
-  const offset = match ? input.subarray(0, Number(match[1])).toString().length : 0;
-  return { offset, message: match ? match[2] : message };
+  const range = /^bytes (\d+)\.\.(\d+): (.*)$/s.exec(message);
+  const position = byte => input.subarray(0, Number(byte)).toString().length;
+  if (range) return { offset: position(range[1]), end: position(range[2]), message: range[3] };
+  const point = /^byte (\d+): (.*)$/s.exec(message);
+  if (point) return { offset: position(point[1]), message: point[2] };
+  return { offset: 0, end: 0, message };
 }
 module.exports = { diagnose };
