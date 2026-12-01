@@ -1,0 +1,18 @@
+[package]
+name = "kerfettle-editor-checker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+kerfettle = { git = "https://github.com/Bedplate-Systems/kerfettle", rev = "c47f132de9d81ab88e29f023e1ad153e2504ab16" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

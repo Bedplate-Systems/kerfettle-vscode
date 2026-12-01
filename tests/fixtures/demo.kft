@@ -1,0 +1,7 @@
+fn main() -> i32 {
+    return twice(3);
+}
+
+fn twice(value: i32) -> i32 {
+    return value * 2;
+}

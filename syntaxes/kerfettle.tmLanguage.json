@@ -1,0 +1,46 @@
+{
+  "name": "Kerfettle",
+  "scopeName": "source.kerfettle",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.kerfettle",
+      "match": "//.*$"
+    },
+    {
+      "name": "storage.type.function.kerfettle",
+      "match": "\\bfn\\b"
+    },
+    {
+      "name": "storage.modifier.kerfettle",
+      "match": "\\b(?:let|var)\\b"
+    },
+    {
+      "name": "keyword.control.kerfettle",
+      "match": "\\b(?:if|else|while|return)\\b"
+    },
+    {
+      "name": "storage.type.kerfettle",
+      "match": "\\b(?:i32|bool|f64)\\b"
+    },
+    {
+      "name": "constant.language.boolean.kerfettle",
+      "match": "\\b(?:true|false)\\b"
+    },
+    {
+      "name": "constant.numeric.kerfettle",
+      "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+    },
+    {
+      "name": "variable.other.property.kerfettle",
+      "match": "(?<=\\.)len\\b"
+    },
+    {
+      "name": "entity.name.function.kerfettle",
+      "match": "\\b[A-Za-z_][A-Za-z_0-9]*(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.kerfettle",
+      "match": "->|==|!=|<=|>=|[-=+*/<>]"
+    }
+  ]
+}

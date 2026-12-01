@@ -1,0 +1,20 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const tm = require('vscode-textmate');
+const onig = require('vscode-oniguruma');
+test('TextMate assigns scopes to calls, types, literals, properties and comments', async () => {
+  const bytes = fs.readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm'));
+  await onig.loadWASM(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+  const registry = new tm.Registry({
+    onigLib: Promise.resolve({ createOnigScanner: p => new onig.OnigScanner(p), createOnigString: s => new onig.OnigString(s) }),
+    loadGrammar: async () => require('../../syntaxes/kerfettle.tmLanguage.json')
+  });
+  const grammar = await registry.loadGrammar('source.kerfettle');
+  const line = 'fn sum() -> i32 { let x = 1.5; return a.len; } // fn comment';
+  const tokens = grammar.tokenizeLine(line, tm.INITIAL).tokens;
+  for (const [word, scope] of Object.entries({ sum:'entity.name.function', i32:'storage.type', '1.5':'constant.numeric', len:'variable.other.property', '// fn comment':'comment.line' })) {
+    assert.ok(tokens.some(t => line.slice(t.startIndex, t.endIndex) === word && t.scopes.at(-1).startsWith(scope)), word);
+  }
+  registry.dispose();
+});

@@ -1,0 +1,81 @@
+{
+  "name": "kerfettle-vscode",
+  "displayName": "Kerfettle",
+  "publisher": "bedplate-systems",
+  "version": "0.1.0",
+  "description": "Kerfettle language support with compiler diagnostics, completions and navigation for .kft files.",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bedplate-Systems/kerfettle-vscode.git"
+  },
+  "icon": "assets/icon.png",
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:kerfettle"
+  ],
+  "main": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "files": [
+    "src/**",
+    "syntaxes/**",
+    "snippets/**",
+    "assets/icon.png",
+    "language-configuration.json",
+    "dist/checker.wasm",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "package": "vsce package --no-dependencies --out kerfettle-vscode.vsix"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kerfettle",
+        "aliases": [
+          "Kerfettle",
+          "kerfettle"
+        ],
+        "extensions": [
+          ".kft"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kerfettle",
+        "scopeName": "source.kerfettle",
+        "path": "./syntaxes/kerfettle.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kerfettle",
+        "path": "./snippets/kerfettle.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.0"
+  }
+}

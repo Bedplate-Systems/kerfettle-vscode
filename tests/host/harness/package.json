@@ -1,0 +1,8 @@
+{
+  "name": "kerfettle-host-test",
+  "version": "0.0.1",
+  "publisher": "bedplate-tests",
+  "engines": {
+    "vscode": "^1.96.0"
+  }
+}
