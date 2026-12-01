@@ -27,3 +27,10 @@ test('borrowed slices are checked and indexed as parameters', () => {
   assert.equal(lookup(index, 'buf', text.lastIndexOf('buf')).start, text.indexOf('buf'));
   assert.match(diagnose('fn f(a: []i32)->i32 { a[0]=1; return 0; }').message, /immutable/);
 });
+
+test('binary64 slices keep their signature in the editor and checker', () => {
+  const src = 'fn first(buf: []f64) -> f64 { return buf[0]; }';
+  assert.equal(diagnose(src), null);
+  assert.equal(indexDocument(src).functions[0].detail, 'fn first(buf: []f64) -> f64');
+  assert.match(diagnose(src + ' fn f(a: []i32)->f64 { return first(a); }').message, /expected slice element/);
+});

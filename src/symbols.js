@@ -27,7 +27,7 @@ function indexDocument(source) {
     const scope = scopes.get(m.index + m[0].length - 1);
     const params = [];
     const base = m.index + m[0].indexOf('(') + 1;
-    for (const param of m[2].matchAll(/([A-Za-z_]\w*)\s*:\s*(\[\s*\]\s*i32|i32|bool|f64)\b/g)) {
+    for (const param of m[2].matchAll(/([A-Za-z_]\w*)\s*:\s*(\[\s*\]\s*(?:i32|f64)|i32|bool|f64)\b/g)) {
       params.push(param[1] + ': ' + param[2]);
       locals.push({ name: param[1], start: base + param.index, kind: 'parameter',
         detail: params.at(-1), visible: scope.start, scope });
