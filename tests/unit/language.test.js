@@ -41,3 +41,8 @@ test('writable slice types appear in signatures and allow indexed assignment', (
   assert.equal(indexDocument(src).functions[0].detail, 'fn fill(out: []var f64) -> i32');
   assert.match(diagnose(src.replace('[]var', '[]')).message, /immutable/);
 });
+test('compiler checks bounded loops while editing', () => {
+  const src = 'fn first(a: []i32) -> i32 { for i in a { return a[i]; } return 0; }';
+  assert.equal(diagnose(src), null);
+  assert.match(diagnose(src.replace('return a[i];', 'i = 1;')).message, /immutable/);
+});
