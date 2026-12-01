@@ -18,3 +18,12 @@ test('resolve forward calls, parameters and lexical block scope', () => {
   assert.ok(visible(index, src.indexOf('return y')).some(s => s.name === 'y'));
   assert.ok(!visible(index, src.lastIndexOf('return x')).some(s => s.name === 'y'));
 });
+
+test('borrowed slices are checked and indexed as parameters', () => {
+  const text = 'fn first(buf: []i32) -> i32 { return buf[0]; }';
+  assert.equal(diagnose(text), null);
+  const index = indexDocument(text);
+  assert.equal(index.functions[0].detail, 'fn first(buf: []i32) -> i32');
+  assert.equal(lookup(index, 'buf', text.lastIndexOf('buf')).start, text.indexOf('buf'));
+  assert.match(diagnose('fn f(a: []i32)->i32 { a[0]=1; return 0; }').message, /immutable/);
+});
