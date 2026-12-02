@@ -62,3 +62,11 @@ test('checks signed integer arithmetic and rejects floating-point remainder', ()
   const invalid = 'fn invalid() -> f64 { return 7.0 % 3.0; }';
   assert.match(diagnose(invalid).message, /remainder requires i32/);
 });
+
+test('checks i32 masks and shifts and rejects boolean shift counts', () => {
+  assert.equal(diagnose('fn main() -> i32 { return (1 << 3) & ~2 ^ 1 | (8 >> 1); }'), null);
+  const invalid = 'fn main() -> i32 { return 1 << true; }';
+  const diagnostic = diagnose(invalid);
+  assert.match(diagnostic.message, /expected Int, found Bool/);
+  assert.equal(invalid.slice(diagnostic.offset, diagnostic.end), 'true');
+});
