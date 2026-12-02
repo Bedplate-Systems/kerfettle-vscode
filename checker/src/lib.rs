@@ -2,6 +2,7 @@ use std::cell::RefCell;
 
 thread_local! {
     static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    static IR: RefCell<String> = const { RefCell::new(String::new()) };
     static ERROR: RefCell<String> = const { RefCell::new(String::new()) };
 }
 
@@ -15,18 +16,41 @@ pub extern "C" fn prepare(length: usize) -> *mut u8 {
     })
 }
 
+fn compile_source(keep_ir: bool) -> usize {
+    let (error, ir) = INPUT.with_borrow(|input| {
+        let result = std::str::from_utf8(input)
+            .map_err(|error| error.to_string())
+            .and_then(kerfettle::compile);
+        match result {
+            Ok(module) if keep_ir => (String::new(), module.ir),
+            Ok(_) => (String::new(), String::new()),
+            Err(error) => (error, String::new()),
+        }
+    });
+    let size = error.len();
+    ERROR.with_borrow_mut(|output| *output = error);
+    IR.with_borrow_mut(|output| *output = ir);
+    size
+}
+
 #[no_mangle]
 pub extern "C" fn check() -> usize {
-    INPUT.with_borrow(|input| {
-        let error = std::str::from_utf8(input)
-            .map_err(|e| e.to_string())
-            .and_then(kerfettle::compile)
-            .err()
-            .unwrap_or_default();
-        let size = error.len();
-        ERROR.with_borrow_mut(|output| *output = error);
-        size
-    })
+    compile_source(false)
+}
+
+#[no_mangle]
+pub extern "C" fn emit_ir() -> usize {
+    compile_source(true)
+}
+
+#[no_mangle]
+pub extern "C" fn ir_size() -> usize {
+    IR.with_borrow(|output| output.len())
+}
+
+#[no_mangle]
+pub extern "C" fn ir() -> *const u8 {
+    IR.with_borrow(|output| output.as_ptr())
 }
 
 #[no_mangle]

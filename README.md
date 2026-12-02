@@ -15,6 +15,8 @@ See the [editor guide](https://bedplate-systems.github.io/kerfettle-docs/editor/
 
 The grammar and snippets live in syntaxes/ and snippets/. Editor providers, the symbol index and diagnostic worker live in src/. checker/ builds the compiler bridge. tests/unit checks the grammar, index and checker. tests/host installs the packaged VSIX in isolated VS Code profiles and exercises its public editor features.
 
+The [documentation playground](https://bedplate-systems.github.io/kerfettle-docs/playground/) also uses the checker bridge. Its optional `emit_ir` entry returns the same diagnostic length as `check`, and on success exposes LLVM IR via `ir` and `ir_size`. The output is UTF-8 in the instance's memory and is valid until the next checker call.
+
 GitHub Actions builds the universal desktop VSIX on Linux, installs it into the minimum supported and current stable VS Code, and publishes that artifact and its SHA-256 checksum for matching v-prefixed version tags. Each main branch build also exposes the VSIX as a workflow artifact.
 
 [Apache License 2.0](LICENSE).
