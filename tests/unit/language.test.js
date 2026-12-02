@@ -95,3 +95,12 @@ test('checks casts and exposes scalar annotations in local symbol details', () =
   assert.match(error.message, /expected Float, found Int/);
   assert.equal(invalid.slice(error.offset, error.end), '7');
 });
+
+test('checks i64 suffixes and includes wide types in signatures and locals', () => {
+  const src = 'fn wide(value: i64) -> i64 { let extra: i64 = 5_000_000_000i64; return value + extra; }';
+  assert.equal(diagnose(src), null);
+  const index = indexDocument(src);
+  assert.equal(index.functions[0].detail, 'fn wide(value: i64) -> i64');
+  assert.equal(lookup(index, 'extra', src.lastIndexOf('extra')).detail, 'let extra: i64');
+  assert.match(diagnose(src.replace('000i64', '000')).message, /integer out of range/);
+});

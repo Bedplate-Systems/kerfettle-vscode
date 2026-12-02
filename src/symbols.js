@@ -5,7 +5,7 @@ function indexDocument(source) {
   const stack = [root];
   const scopes = new Map();
   const locals = [];
-  for (const match of clean.matchAll(/[{}]|\b(let|var)\s+([A-Za-z_]\w*)(?:\s*:\s*(i32|bool|f64)\b)?/g)) {
+  for (const match of clean.matchAll(/[{}]|\b(let|var)\s+([A-Za-z_]\w*)(?:\s*:\s*(i32|i64|bool|f64)\b)?/g)) {
     if (match[0] === '{') {
       const scope = { start: match.index + 1, end: root.end };
       scopes.set(match.index, scope);
@@ -22,13 +22,13 @@ function indexDocument(source) {
     }
   }
   const functions = [];
-  for (const m of clean.matchAll(/\bfn\s+([A-Za-z_]\w*)\s*\(([^()]*)\)\s*->\s*(i32|bool|f64)\s*\{/g)) {
+  for (const m of clean.matchAll(/\bfn\s+([A-Za-z_]\w*)\s*\(([^()]*)\)\s*->\s*(i32|i64|bool|f64)\s*\{/g)) {
     const name = m[1];
     const start = m.index + /^fn\s+/.exec(m[0])[0].length;
     const scope = scopes.get(m.index + m[0].length - 1);
     const params = [];
     const base = m.index + m[0].indexOf('(') + 1;
-    for (const param of m[2].matchAll(/([A-Za-z_]\w*)\s*:\s*(\[\s*\]\s*(?:var\s+)?(?:i32|f64)|i32|bool|f64)\b/g)) {
+    for (const param of m[2].matchAll(/([A-Za-z_]\w*)\s*:\s*(\[\s*\]\s*(?:var\s+)?(?:i32|f64)|i32|i64|bool|f64)\b/g)) {
       params.push(param[1] + ': ' + param[2]);
       locals.push({ name: param[1], start: base + param.index, kind: 'parameter',
         detail: params.at(-1), visible: scope.start, scope });

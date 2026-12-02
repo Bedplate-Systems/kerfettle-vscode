@@ -2,10 +2,10 @@
 
 [Download the latest VSIX](https://github.com/Bedplate-Systems/kerfettle-vscode/releases/latest/download/kerfettle-vscode.vsix). In desktop VS Code 1.96 or later, open the Command Palette, run **Extensions: Install from VSIX…**, and select the downloaded file. Open a `.kft` file to activate Kerfettle.
 
-- Syntax highlighting, bracket matching, indentation and line comments. Local symbol details show explicit scalar annotations.
+- Syntax highlighting, bracket matching, indentation and line comments. Highlights i64 types and suffixed integer literals. Local symbol details show explicit scalar annotations.
 - Type a function name for completion or hover over it to see its signature. F12 goes to the declaration. The Outline lists functions in the current document.
 - Parameters and visible local bindings appear in completions. Snippets include `main`, `fn` and `walk`.
-- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.13 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/7f1e1919f51757a803fd3549c9ec6d951bac6873) checks one module offline. The editor requires no external compiler or Clang.
+- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.14 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/6c2fa9b5cb469e186f8f9375757c70d060d9a760) checks one module offline. The editor requires no external compiler or Clang.
 
 The compiler currently returns its first error. Expression diagnostics highlight the offending source range. Syntax errors use their reported byte offset. Diagnostics without offsets appear at the start of the document. Navigation works within the current file. Building and running native programs uses the separate Kerfettle toolchain.
 
