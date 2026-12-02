@@ -46,3 +46,13 @@ test('compiler checks bounded loops while editing', () => {
   assert.equal(diagnose(src), null);
   assert.match(diagnose(src.replace('return a[i];', 'i = 1;')).message, /immutable/);
 });
+
+test('diagnoses loop jumps and short-circuit operands using Kerfettle 0.1.9', () => {
+  const valid = 'fn main() -> i32 { let a = [1]; for i in a { if true && false || true { break; } continue; } return 0; }';
+  assert.equal(diagnose(valid), null);
+  const outsideLoop = 'fn main() -> i32 { continue; return 0; }';
+  const jumpError = diagnose(outsideLoop);
+  assert.match(jumpError.message, /continue requires an enclosing loop/);
+  assert.equal(outsideLoop.slice(jumpError.offset, jumpError.end), 'continue');
+  assert.match(diagnose('fn main() -> i32 { if false && 1 { return 1; } return 0; }').message, /expected Bool/);
+});

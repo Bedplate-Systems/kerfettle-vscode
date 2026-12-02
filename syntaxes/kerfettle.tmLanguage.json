@@ -16,7 +16,7 @@
     },
     {
       "name": "keyword.control.kerfettle",
-      "match": "\\b(?:if|else|while|for|in|return)\\b"
+      "match": "\\b(?:if|else|while|for|in|return|break|continue)\\b"
     },
     {
       "name": "storage.type.kerfettle",
@@ -40,7 +40,7 @@
     },
     {
       "name": "keyword.operator.kerfettle",
-      "match": "->|==|!=|<=|>=|[-!=+*/<>]"
+      "match": "&&|\\|\\||->|==|!=|<=|>=|[-!=+*/<>]"
     }
   ]
 }
