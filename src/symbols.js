@@ -5,7 +5,7 @@ function indexDocument(source) {
   const stack = [root];
   const scopes = new Map();
   const locals = [];
-  for (const match of clean.matchAll(/[{}]|\b(let|var)\s+([A-Za-z_]\w*)/g)) {
+  for (const match of clean.matchAll(/[{}]|\b(let|var)\s+([A-Za-z_]\w*)(?:\s*:\s*(i32|bool|f64)\b)?/g)) {
     if (match[0] === '{') {
       const scope = { start: match.index + 1, end: root.end };
       scopes.set(match.index, scope);
@@ -14,9 +14,10 @@ function indexDocument(source) {
       if (stack.length > 1) stack.pop().end = match.index;
     } else {
       const name = match[2];
-      const start = match.index + match[0].length - name.length;
+      const start = match.index + match[0].indexOf(name, match[1].length);
       const semi = clean.indexOf(';', start + name.length);
-      locals.push({ name, start, kind: 'local', detail: match[1] + ' ' + name,
+      const annotation = match[3] ? ': ' + match[3] : '';
+      locals.push({ name, start, kind: 'local', detail: match[1] + ' ' + name + annotation,
         visible: semi < 0 ? root.end : semi + 1, scope: stack.at(-1) });
     }
   }

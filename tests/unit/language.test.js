@@ -83,3 +83,15 @@ test('checks radix literals and reports the invalid digit and overflow spans', (
   assert.match(rangeError.message, /integer out of range/);
   assert.equal(overflow.slice(rangeError.offset, rangeError.end), '0x1_0000_0000');
 });
+
+test('checks casts and exposes scalar annotations in local symbol details', () => {
+  const src = 'fn main() -> i32 { let scale: f64 = 1.5; var total: f64 = f64(7) * scale; return i32(total); }';
+  assert.equal(diagnose(src), null);
+  const local = lookup(indexDocument(src), 'total', src.lastIndexOf('total'));
+  assert.equal(local.detail, 'var total: f64');
+  assert.equal(local.start, src.indexOf('total'));
+  const invalid = 'fn main() -> i32 { let n: f64 = 7; return 0; }';
+  const error = diagnose(invalid);
+  assert.match(error.message, /expected Float, found Int/);
+  assert.equal(invalid.slice(error.offset, error.end), '7');
+});
