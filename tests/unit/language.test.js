@@ -70,3 +70,16 @@ test('checks i32 masks and shifts and rejects boolean shift counts', () => {
   assert.match(diagnostic.message, /expected Int, found Bool/);
   assert.equal(invalid.slice(diagnostic.offset, diagnostic.end), 'true');
 });
+
+test('checks radix literals and reports the invalid digit and overflow spans', () => {
+  assert.equal(diagnose('fn main() -> i32 { return 0xFF_00 & 0b1010_0101; }'), null);
+  const invalid = 'fn main() -> i32 { return 0b102; }';
+  const digitError = diagnose(invalid);
+  assert.match(digitError.message, /invalid digit or suffix/);
+  assert.equal(invalid[digitError.offset], '2');
+
+  const overflow = 'fn main() -> i32 { return 0x1_0000_0000; }';
+  const rangeError = diagnose(overflow);
+  assert.match(rangeError.message, /integer out of range/);
+  assert.equal(overflow.slice(rangeError.offset, rangeError.end), '0x1_0000_0000');
+});

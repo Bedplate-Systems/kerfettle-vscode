@@ -11,9 +11,9 @@ test('TextMate assigns scopes to calls, types, literals, control flow, propertie
     loadGrammar: async () => require('../../syntaxes/kerfettle.tmLanguage.json')
   });
   const grammar = await registry.loadGrammar('source.kerfettle');
-  const line = 'fn sum() -> i32 { let x = 1.5; if true && false || false { break; } continue; return a.len % 2 | ~3 & (1 << 2) ^ (4 >> 1); } // fn comment';
+  const line = 'fn sum() -> i32 { let x = 1.5; let y = 0xFF_00 | 0B1010_0101; let z = 12_345.6_25; if true && false || false { break; } continue; return a.len % 2 | ~3 & (1 << 2) ^ (4 >> 1); } // fn comment';
   const tokens = grammar.tokenizeLine(line, tm.INITIAL).tokens;
-  for (const [word, scope] of Object.entries({ sum:'entity.name.function', i32:'storage.type', '1.5':'constant.numeric', len:'variable.other.property', break:'keyword.control', continue:'keyword.control', '&&':'keyword.operator', '||':'keyword.operator', '%':'keyword.operator', '&':'keyword.operator', '|':'keyword.operator', '^':'keyword.operator', '~':'keyword.operator', '<<':'keyword.operator', '>>':'keyword.operator', '// fn comment':'comment.line' })) {
+  for (const [word, scope] of Object.entries({ sum:'entity.name.function', i32:'storage.type', '1.5':'constant.numeric', '0xFF_00':'constant.numeric', '0B1010_0101':'constant.numeric', '12_345.6_25':'constant.numeric', len:'variable.other.property', break:'keyword.control', continue:'keyword.control', '&&':'keyword.operator', '||':'keyword.operator', '%':'keyword.operator', '&':'keyword.operator', '|':'keyword.operator', '^':'keyword.operator', '~':'keyword.operator', '<<':'keyword.operator', '>>':'keyword.operator', '// fn comment':'comment.line' })) {
     assert.ok(tokens.some(t => line.slice(t.startIndex, t.endIndex) === word && t.scopes.at(-1).startsWith(scope)), word);
   }
   registry.dispose();
