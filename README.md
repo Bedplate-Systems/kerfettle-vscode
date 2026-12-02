@@ -9,6 +9,8 @@
 
 The compiler currently returns its first error. Expression diagnostics highlight the offending source range. Syntax errors use their reported byte offset. Diagnostics without offsets appear at the start of the document. Navigation works within the current file. Building and running native programs uses the separate Kerfettle toolchain.
 
+See the [editor guide](https://bedplate-systems.github.io/kerfettle-docs/editor/) for setup and diagnostics or the [quickstart](https://bedplate-systems.github.io/kerfettle-docs/quickstart/) to build native programs.
+
 ## Development and releases
 
 The grammar and snippets live in syntaxes/ and snippets/. Editor providers, the symbol index and diagnostic worker live in src/. checker/ builds the compiler bridge. tests/unit checks the grammar, index and checker. tests/host installs the packaged VSIX in isolated VS Code profiles and exercises its public editor features.
