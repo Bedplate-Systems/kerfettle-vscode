@@ -56,3 +56,9 @@ test('diagnoses loop jumps and short-circuit operands using Kerfettle 0.1.9', ()
   assert.equal(outsideLoop.slice(jumpError.offset, jumpError.end), 'continue');
   assert.match(diagnose('fn main() -> i32 { if false && 1 { return 1; } return 0; }').message, /expected Bool/);
 });
+
+test('checks signed integer arithmetic and rejects floating-point remainder', () => {
+  assert.equal(diagnose('fn main() -> i32 { return -7 / 3 + -7 % 3; }'), null);
+  const invalid = 'fn invalid() -> f64 { return 7.0 % 3.0; }';
+  assert.match(diagnose(invalid).message, /remainder requires i32/);
+});
