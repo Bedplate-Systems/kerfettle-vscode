@@ -104,3 +104,16 @@ test('checks i64 suffixes and includes wide types in signatures and locals', () 
   assert.equal(lookup(index, 'extra', src.lastIndexOf('extra')).detail, 'let extra: i64');
   assert.match(diagnose(src.replace('000i64', '000')).message, /integer out of range/);
 });
+
+test('checks wide buffers and indexes both forms of i64 slice parameter', () => {
+  const src = 'fn update(input: []i64, out: []var i64) -> i64 { out[0] = input[0] + 1i64; return out[0]; }';
+  assert.equal(diagnose(src), null);
+  const index = indexDocument(src);
+  assert.equal(index.functions[0].detail, 'fn update(input: []i64, out: []var i64) -> i64');
+  assert.equal(lookup(index, 'out', src.lastIndexOf('out')).start, src.indexOf('out:'));
+  assert.equal(diagnose('fn first() -> f64 { let a = [1.0, 2.0]; return a[0]; }'), null);
+  const mixed = 'fn invalid() -> i32 { let a = [1i64, 2]; return 0; }';
+  const error = diagnose(mixed);
+  assert.match(error.message, /expected Int64, found Int/);
+  assert.equal(mixed.slice(error.offset, error.end), '2');
+});

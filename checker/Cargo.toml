@@ -9,7 +9,7 @@ license = "Apache-2.0"
 crate-type = ["cdylib"]
 
 [dependencies]
-kerfettle = { git = "https://github.com/Bedplate-Systems/kerfettle", rev = "6c2fa9b5cb469e186f8f9375757c70d060d9a760" }
+kerfettle = { git = "https://github.com/Bedplate-Systems/kerfettle", rev = "4dff01d71792a0e23c255c6d26774beab778467b" }
 
 [profile.release]
 opt-level = "s"

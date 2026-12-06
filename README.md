@@ -5,7 +5,7 @@
 - Syntax highlighting, bracket matching, indentation and line comments. Highlights i64 types and suffixed integer literals. Local symbol details show explicit scalar annotations.
 - Type a function name for completion or hover over it to see its signature. F12 goes to the declaration. The Outline lists functions in the current document.
 - Parameters and visible local bindings appear in completions. Snippets include `main`, `fn` and `walk`.
-- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.14 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/6c2fa9b5cb469e186f8f9375757c70d060d9a760) checks one module offline. The editor requires no external compiler or Clang.
+- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.15 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/4dff01d71792a0e23c255c6d26774beab778467b) checks one module offline. The editor requires no external compiler or Clang.
 
 The compiler currently returns its first error. Expression diagnostics highlight the offending source range. Syntax errors use their reported byte offset. Diagnostics without offsets appear at the start of the document. Navigation works within the current file. Building and running native programs uses the separate Kerfettle toolchain.
 
