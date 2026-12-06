@@ -2,10 +2,10 @@
 
 [Download the latest VSIX](https://github.com/Bedplate-Systems/kerfettle-vscode/releases/latest/download/kerfettle-vscode.vsix). In desktop VS Code 1.96 or later, open the Command Palette, run **Extensions: Install from VSIX…**, and select the downloaded file. Open a `.kft` file to activate Kerfettle.
 
-- Syntax highlighting, bracket matching, indentation and line comments. Highlights i64 types and suffixed integer literals. Local symbol details show explicit scalar annotations.
-- Type a function name for completion or hover over it to see its signature. F12 goes to the declaration. The Outline lists functions in the current document.
+- Syntax highlighting, bracket matching, indentation and line comments. Highlights struct declarations, field access, scalar types and suffixed integer literals.
+- Type a function or struct name for completion. The Outline lists functions, structs and their fields. Hover over a field access for its type and press F12 to open the field declaration. Field navigation and completion recognize struct annotations and locals initialized directly with a constructor.
 - Parameters and visible local bindings appear in completions. Snippets include `main`, `fn` and `walk`.
-- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.15 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/4dff01d71792a0e23c255c6d26774beab778467b) checks one module offline. The editor requires no external compiler or Clang.
+- Compiler diagnostics update while you edit, including unsaved changes. A bundled WebAssembly build of the [Kerfettle 0.1.16 compiler library](https://github.com/Bedplate-Systems/kerfettle/tree/27ac62fabf9c59886ab9e5b1ab3aa95cf6961208) checks one module offline. The editor requires no external compiler or Clang.
 
 The compiler currently returns its first error. Expression diagnostics highlight the offending source range. Syntax errors use their reported byte offset. Diagnostics without offsets appear at the start of the document. Navigation works within the current file. Building and running native programs uses the separate Kerfettle toolchain.
 

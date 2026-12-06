@@ -2,6 +2,8 @@
 
 The shared browser checker exports LLVM IR for the documentation playground.
 
-Expression diagnostics now use compiler source ranges. The grammar and bundled checker support Kerfettle 0.1.15, including i64 and f64 arrays and writable and read-only i64 slices.
+The grammar and bundled checker support Kerfettle 0.1.16 structs. Editor symbols include declared structs and their fields. Field completion and navigation use explicit annotations and direct constructor initializers.
 
-Implemented for Kerfettle 0.1.3: highlighting, snippets, file-local symbols and completions, and live compiler diagnostics. Remaining work includes ranges on declaration and statement errors.
+Expression diagnostics use compiler source ranges. Remaining editor work includes richer type inference for field access and ranges on declaration and statement errors.
+
+Implemented for Kerfettle 0.1.3: highlighting, snippets, file-local symbols and completions, and live compiler diagnostics.

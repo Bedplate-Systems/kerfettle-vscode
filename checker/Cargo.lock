@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "kerfettle"
-version = "0.1.15"
-source = "git+https://github.com/Bedplate-Systems/kerfettle?rev=4dff01d71792a0e23c255c6d26774beab778467b#4dff01d71792a0e23c255c6d26774beab778467b"
+version = "0.1.16"
+source = "git+https://github.com/Bedplate-Systems/kerfettle?rev=27ac62fabf9c59886ab9e5b1ab3aa95cf6961208#27ac62fabf9c59886ab9e5b1ab3aa95cf6961208"
 
 [[package]]
 name = "kerfettle-editor-checker"

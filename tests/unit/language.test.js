@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { diagnose } = require('../../src/checker');
-const { indexDocument, lookup, visible } = require('../../src/symbols');
+const { indexDocument, lookup, visible, fieldsOf } = require('../../src/symbols');
 
 test('compiler checks actual source and maps UTF-8 bytes to editor offsets', () => {
   assert.equal(diagnose('fn main()->i32 { let a = [1,2]; return a.len; }'), null);
@@ -116,4 +116,23 @@ test('checks wide buffers and indexes both forms of i64 slice parameter', () => 
   const error = diagnose(mixed);
   assert.match(error.message, /expected Int64, found Int/);
   assert.equal(mixed.slice(error.offset, error.end), '2');
+});
+
+test('checks named structs and indexes fields and typed bindings', () => {
+  const src = [
+    'struct Entry { count: i64, valid: bool }',
+    'fn keep(input: Entry) -> Entry { return input; }',
+    'fn main() -> i32 { let entry = Entry(7i64, true); let typed: Entry = keep(entry); return i32(typed.count); }'
+  ].join('\n');
+  assert.equal(diagnose(src), null);
+  const invalid = src.replace('typed.count', 'typed.missing');
+  const error = diagnose(invalid);
+  assert.match(error.message, /Entry has no field missing/);
+  assert.equal(invalid.slice(error.offset, error.end), 'typed.missing');
+  const index = indexDocument(src);
+  assert.equal(index.structs[0].name, 'Entry');
+  assert.equal(index.functions[0].detail, 'fn keep(input: Entry) -> Entry');
+  assert.equal(fieldsOf(index, 'input', src.indexOf('return input'))[0].detail, 'count: i64');
+  assert.equal(fieldsOf(index, 'entry', src.indexOf('keep(entry)'))[0].start, src.indexOf('count'));
+  assert.equal(fieldsOf(index, 'typed', src.lastIndexOf('typed'))[1].detail, 'valid: bool');
 });

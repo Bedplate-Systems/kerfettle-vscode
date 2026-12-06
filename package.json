@@ -2,7 +2,7 @@
   "name": "kerfettle-vscode",
   "displayName": "Kerfettle",
   "publisher": "bedplate-systems",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Kerfettle language support with compiler diagnostics, completions and navigation for .kft files.",
   "engines": {
     "vscode": "^1.96.0"

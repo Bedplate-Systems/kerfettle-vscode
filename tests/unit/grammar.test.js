@@ -16,5 +16,14 @@ test('TextMate assigns scopes to calls, types, literals, control flow, propertie
   for (const [word, scope] of Object.entries({ sum:'entity.name.function', i32:'storage.type', '1.5':'constant.numeric', '0xFF_00':'constant.numeric', '0B1010_0101':'constant.numeric', '12_345.6_25':'constant.numeric', i64:'storage.type', '5_000_000_000i64':'constant.numeric', len:'variable.other.property', break:'keyword.control', continue:'keyword.control', '&&':'keyword.operator', '||':'keyword.operator', '%':'keyword.operator', '&':'keyword.operator', '|':'keyword.operator', '^':'keyword.operator', '~':'keyword.operator', '<<':'keyword.operator', '>>':'keyword.operator', '// fn comment':'comment.line' })) {
     assert.ok(tokens.some(t => line.slice(t.startIndex, t.endIndex) === word && t.scopes.at(-1).startsWith(scope)), word);
   }
+  const record = 'struct Sample { count: i32 }';
+  const declaration = grammar.tokenizeLine(record, tm.INITIAL).tokens;
+  assert.ok(declaration.some(t => record.slice(t.startIndex, t.endIndex) === 'struct' &&
+    t.scopes.at(-1) === 'storage.type.struct.kerfettle'));
+  assert.ok(declaration.some(t => record.slice(t.startIndex, t.endIndex) === 'Sample' &&
+    t.scopes.at(-1) === 'entity.name.type.struct.kerfettle'));
+  const access = 'return sample. count;';
+  assert.ok(grammar.tokenizeLine(access, tm.INITIAL).tokens.some(t =>
+    access.slice(t.startIndex, t.endIndex) === 'count' && t.scopes.at(-1) === 'variable.other.property.kerfettle'));
   registry.dispose();
 });

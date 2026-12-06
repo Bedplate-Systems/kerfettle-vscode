@@ -11,6 +11,13 @@
       "match": "\\bfn\\b"
     },
     {
+      "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z_0-9]*)",
+      "captures": {
+        "1": { "name": "storage.type.struct.kerfettle" },
+        "2": { "name": "entity.name.type.struct.kerfettle" }
+      }
+    },
+    {
       "name": "storage.modifier.kerfettle",
       "match": "\\b(?:let|var)\\b"
     },
@@ -31,8 +38,10 @@
       "match": "\\b(?:[0-9](?:_?[0-9])*\\.[0-9](?:_?[0-9])*|(?:0[xX][0-9A-Fa-f](?:_?[0-9A-Fa-f])*|0[bB][01](?:_?[01])*|[0-9](?:_?[0-9])*)(?:i64)?)\\b"
     },
     {
-      "name": "variable.other.property.kerfettle",
-      "match": "(?<=\\.)len\\b"
+      "match": "(?<=\\.)\\s*([A-Za-z_][A-Za-z_0-9]*)",
+      "captures": {
+        "1": { "name": "variable.other.property.kerfettle" }
+      }
     },
     {
       "name": "entity.name.function.kerfettle",
